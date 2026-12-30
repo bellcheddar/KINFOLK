@@ -6,7 +6,7 @@
 <style>
 
 .emd { color:#111111; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
-  font-size:clamp(16px,1rem + 0.2vw,18px); line-height:1.7; overflow-wrap:anywhere; width:100%; max-width:none; }
+  font-size:clamp(16px,1rem + 0.2vw,18px); line-height:1.7; overflow-wrap:anywhere; width:100%; max-width:100%; }
 .emd *,.emd *::before,.emd *::after { box-sizing:border-box; }
 .emd h1,.emd h2,.emd h3,.emd h4,.emd h5,.emd h6 { line-height:1.2; margin:1.4em 0 0.6em; overflow-wrap:anywhere; }
 .emd h1 { font-size:clamp(2rem,1.5rem + 2.4vw,2.75rem); margin-top:0.2em; }
@@ -63,7 +63,7 @@
 <p><img alt="python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&amp;logoColor=white"> <img alt="flask" src="https://img.shields.io/badge/flask-3.1-467FF7?logo=flask&amp;logoColor=white"> <img alt="ESMFold2" src="https://img.shields.io/badge/ESMFold2-7B%20on%20Apple%20MPS-467FF7"> <img alt="domains" src="https://img.shields.io/badge/kinase%20domains-522-00897B"> <img alt="status" src="https://img.shields.io/badge/status-pre--deployment-fcb900"> <img alt="author" src="https://img.shields.io/badge/author-Marc%20C.%20Deller%2C%20D.Phil.-1C244B"></p>
 <table class="emd-info-table">
 <tr>
-<td>🌐 <b>Website</b></td><td><a href="https://marcdeller.com" target="_blank" rel="noopener noreferrer">marcdeller.com</a></td>
+<td>🌐 <b>App</b></td><td><a href="https://kinfolk.mdeller.com" target="_blank" rel="noopener noreferrer">kinfolk.mdeller.com</a></td>
 <td>✉️ <b>Contact</b></td><td><a href="mailto:marc@marcdeller.com">marc@marcdeller.com</a></td>
 <td>🐙 <b>GitHub</b></td><td><a href="https://github.com/bellcheddar/KINFOLK" target="_blank" rel="noopener noreferrer">bellcheddar/KINFOLK</a></td>
 </tr>
@@ -209,7 +209,8 @@ pixi run smoke                      # ESMFold2 smoke test on ABL1, fold-time pro
 # pipeline (every stage is resumable; manifests in data/manifests/)
 pixi run kinfolk run --phase 1      # catalogue
 pixi run kinfolk run --phase 2      # PDB via KLIFS, AlphaFold DB, blind and novel flags
-pixi run kinfolk fold               # ESMFold2 fold queue (long-running)
+pixi run kinfolk fold               # ESMFold2 fold queue (long-running; run in tmux or with
+                                    # zsh 'setopt NO_BG_NICE' so it is not niced to +5)
 pixi run kinfolk finish             # backfill while folding, then phases 3 to 10
 pixi run kinfolk status
 
